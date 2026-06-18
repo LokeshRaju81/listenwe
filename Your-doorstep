@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Listening Room | Luxury Begins With Being Understood</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fbf8eb',
+                            100: '#f5edd0',
+                            200: '#ebdaa2',
+                            300: '#dec06b',
+                            400: '#d1a43f',
+                            500: '#C9A227', // Signature Gold
+                            600: '#a7801d',
+                            700: '#846017',
+                            800: '#644714',
+                            900: '#4d3711',
+                        },
+                        dark: {
+                            950: '#060606',
+                            900: '#0A0A0A',
+                            800: '#121212',
+                            700: '#1C1C1C',
+                            600: '#2A2A2A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS STREAMING_CHUNK: Styling layout overlays and keyframe mechanics... -->
+    <style>
+        /* Smooth, luxury scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060606;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C9A227;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a7801d;
+        }
+
+        /* Gold-bordered subtle highlights */
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(201, 162, 39, 0.15);
+        }
+        .gold-border-glow:focus {
+            box-shadow: 0 0 10px rgba(201, 162, 39, 0.3);
+            border-color: #C9A227;
+        }
+
+        /* Breathing Circle Pulse Visualizer */
+        @keyframes breathe {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            45% {
+                transform: scale(1.65);
+                opacity: 1;
+                box-shadow: 0 0 50px rgba(201, 162, 39, 0.4);
+            }
+            55% {
+                transform: scale(1.65);
+                opacity: 1;
+            }
+        }
+        .breathing-circle {
+            animation: breathe 10s ease-in-out infinite;
+        }
+
+        /* Soft floating background noise mask */
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+        }
+    </style>
+</head>
+
+<body class="bg-dark-950 text-white min-h-screen relative overflow-x-hidden font-sans antialiased selection:bg-gold-500 selection:text-black">
+
+    <!-- Ambient Floating Particles Canvas background -->
+    <canvas id="particleCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
+    
+    <!-- SVG Noise Overlay for Luxurious Texture -->
+    <div class="fixed inset-0 noise-bg pointer-events-none z-10"></div>
+
+    <!-- Translucent Navigation Bar -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-dark-950/80 border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-20 flex justify-between items-center">
+            
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-8 h-8 rounded-full border-2 border-gold-500 flex items-center justify-center transition-transform duration-500 group-hover:rotate-180">
+                    <div class="w-3 h-3 bg-gold-500 rounded-full"></div>
+                </div>
+                <span class="text-xl sm:text-2xl font-bold tracking-wide bg-gradient-to-r from-white via-gold-200 to-gold-500 bg-clip-text text-transparent">
+                    The Listening Room
+                </span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center space-x-8 text-sm tracking-wider uppercase font-medium">
+                <a href="#about" class="text-gray-400 hover:text-gold-500 transition-colors duration-300">Philosophy</a>
+                <a href="#sanctuary" class="text-gray-400 hover:text-gold-500 transition-colors duration-300 flex items-center space-x-1">
+                    <span>The Sanctuary</span>
+                    <span class="inline-block w-1.5 h-1.5 bg-gold-500 rounded-full animate-ping"></span>
+                </a>
+                <a href="#experiences" class="text-gray-400 hover:text-gold-500 transition-colors duration-300">Sessions</a>
+                <a href="#confidentiality" class="text-gray-400 hover:text-gold-500 transition-colors duration-300">Privacy</a>
+                <a href="#faq" class="text-gray-400 hover:text-gold-500 transition-colors duration-300">FAQ</a>
+            </div>
+
+            <!-- Header Action Button -->
+            <div class="flex items-center space-x-4">
+                <a href="#booking" class="hidden sm:inline-block px-5 py-2.5 text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-gold-600 to-gold-500 text-black hover:from-gold-500 hover:to-gold-400 transition-all duration-300 rounded-full shadow-lg hover:shadow-gold-500/20">
+                    Reserve Space
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-white hover:text-gold-500 focus:outline-none p-2" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileMenu" class="hidden md:hidden absolute top-20 left-0 w-full bg-dark-900 border-b border-white/5 backdrop-blur-xl px-6 py-8 flex flex-col space-y-6 text-center animate-fade-in">
+            <a href="#about" class="mobile-nav-link text-lg text-gray-300 hover:text-gold-500 transition-colors">Philosophy</a>
+            <a href="#sanctuary" class="mobile-nav-link text-lg text-gray-300 hover:text-gold-500 transition-colors">The Sanctuary</a>
+            <a href="#experiences" class="mobile-nav-link text-lg text-gray-300 hover:text-gold-500 transition-colors">Sessions</a>
+            <a href="#confidentiality" class="mobile-nav-link text-lg text-gray-300 hover:text-gold-500 transition-colors">Privacy Guarantee</a>
+            <a href="#faq" class="mobile-nav-link text-lg text-gray-300 hover:text-gold-500 transition-colors">FAQ</a>
+            <a href="#booking" class="mobile-nav-link w-full py-3.5 bg-gold-500 text-black font-semibold rounded-full uppercase tracking-wider text-sm">
+                Reserve A Private Session
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex flex-col justify-center items-center px-6 text-center z-10 py-16">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <!-- Luxury Pill -->
+            <div class="inline-flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full backdrop-blur-md">
+                <span class="w-2 h-2 bg-gold-500 rounded-full animate-pulse"></span>
+                <span class="text-xs uppercase tracking-widest text-gold-300 font-semibold">An Ultra-Exclusive Decompression Refuge</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.15] text-white">
+                The Private Space Reserved For Those Who <span class="bg-gradient-to-r from-gold-400 via-gold-300 to-gold-600 bg-clip-text text-transparent">Carry Everything</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-base sm:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Because some conversations are too complex for boardrooms, too heavy for family, and too critical to remain unheard. Discover a sanctuary designed specifically to absorb your burdens in total isolation.
+            </p>
+
+            <!-- Buttons Grid -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-6">
+                <a href="#booking" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold-600 to-gold-400 hover:from-gold-500 hover:to-gold-300 text-black font-bold uppercase tracking-wider text-sm rounded-full shadow-xl hover:shadow-gold-500/20 transform hover:-translate-y-0.5 transition-all duration-300">
+                    Request A Private Session
+                </a>
+                <a href="#sanctuary" class="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 font-semibold tracking-wider text-sm rounded-full transition-all duration-300 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-volume-high text-gold-500"></i>
+                    <span>Enter The Sanctuary</span>
+                </a>
+            </div>
+
+            <!-- Trusted Indicators -->
+            <div class="pt-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center max-w-3xl mx-auto text-xs tracking-widest uppercase text-gray-500">
+                <div>
+                    <span class="block text-xl font-bold text-gold-500 mb-1">100%</span>
+                    Anonymity Guarantee
+                </div>
+                <div>
+                    <span class="block text-xl font-bold text-gold-500 mb-1">Zero</span>
+                    Logs or Transcripts
+                </div>
+                <div>
+                    <span class="block text-xl font-bold text-gold-500 mb-1">Elite</span>
+                    Peer Listening
+                </div>
+                <div>
+                    <span class="block text-xl font-bold text-gold-500 mb-1">24/7</span>
+                    Encrypted Requests
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Sanctuary: Interactive Audio & Mindfulness Module -->
+    <section id="sanctuary" class="relative z-10 py-24 bg-dark-900 border-y border-white/5 overflow-hidden">
+        <!-- Floating subtle background spotlight -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-gold-500/5 blur-[120px] pointer-events-none"></div>
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-gold-500/5 blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-xs uppercase tracking-widest text-gold-500 font-bold">Interactive Experience</span>
+                <h2 class="text-3xl sm:text-5xl font-bold">The Decompression Sanctuary</h2>
+                <p class="text-gray-400">
+                    Ground your state of mind before initiating a session. Activate synthesized soundscapes and sync your pulse with our guided breath engine.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left: Breathing Guidance Engine (HTML/CSS Interactive Animation) -->
+                <div class="lg:col-span-6 flex flex-col items-center justify-center p-8 bg-dark-850 border border-white/5 rounded-3xl relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-gold-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                    
+                    <h3 class="text-xl font-semibold mb-12 text-gray-300 uppercase tracking-widest z-10">Pace Your Breathing</h3>
+
+                    <!-- Visual Breathing Orb Container -->
+                    <div class="relative w-48 h-48 flex items-center justify-center mb-12 z-10">
+                        <!-- Outer breathing ring -->
+                        <div class="breathing-circle absolute w-32 h-32 rounded-full border border-gold-500/40 bg-gold-500/10 flex items-center justify-center"></div>
+                        <!-- Inner constant ring -->
+                        <div class="w-24 h-24 rounded-full bg-dark-950 border border-gold-500 flex items-center justify-center z-20">
+                            <span id="breathInstructions" class="text-xs font-semibold tracking-wider text-gold-500 uppercase transition-all duration-500">Inhale</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive controls for breathing -->
+                    <div class="flex space-x-4 z-10">
+                        <button id="toggleBreathBtn" class="px-6 py-2.5 bg-gold-500 hover:bg-gold-400 text-black text-xs uppercase font-bold tracking-wider rounded-full transition-colors duration-300">
+                            Pause Guidance
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: High-Fidelity Synthesized Sound Control Panel -->
+                <div class="lg:col-span-6 space-y-8 z-10">
+                    <div class="bg-dark-850 p-8 border border-white/5 rounded-3xl space-y-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Synthesized Ambient Generator</h3>
+                                <p class="text-xs text-gray-500">Generates mathematical pure-wave atmospheric soundscapes instantly. No lag, no downloads.</p>
+                            </div>
+                            <i class="fa-solid fa-wand-magic-sparkles text-gold-500 text-xl"></i>
+                        </div>
+
+                        <!-- Sound Option 1: Ocean Waves -->
+                        <div class="p-4 bg-dark-950 border border-white/5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-500">
+                                    <i class="fa-solid fa-water"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm">Ocean Tide Simulator</h4>
+                                    <p class="text-xs text-gray-500">Deep, cyclic swelling synthesizer nodes</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <input type="range" id="oceanVol" min="0" max="1" step="0.1" value="0.5" class="w-20 accent-gold-500 bg-white/10 rounded-lg cursor-pointer">
+                                <button id="playOceanBtn" class="p-2.5 rounded-full bg-white/5 hover:bg-gold-500 hover:text-black text-gray-400 transition-all duration-300 w-10 h-10 flex items-center justify-center">
+                                    <i class="fa-solid fa-play text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sound Option 2: Heavy Rainfall -->
+                        <div class="p-4 bg-dark-950 border border-white/5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-500">
+                                    <i class="fa-solid fa-cloud-showers-heavy"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm">Static Rainy Evening</h4>
+                                    <p class="text-xs text-gray-500">Algorithmic soft filtered brown noise</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <input type="range" id="rainVol" min="0" max="1" step="0.1" value="0.5" class="w-20 accent-gold-500 bg-white/10 rounded-lg cursor-pointer">
+                                <button id="playRainBtn" class="p-2.5 rounded-full bg-white/5 hover:bg-gold-500 hover:text-black text-gray-400 transition-all duration-300 w-10 h-10 flex items-center justify-center">
+                                    <i class="fa-solid fa-play text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sound Option 3: Deep Forest Breeze -->
+                        <div class="p-4 bg-dark-950 border border-white/5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-500">
+                                    <i class="fa-solid fa-wind"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm">Forest Canopy Breeze</h4>
+                                    <p class="text-xs text-gray-500">Sine LFO wind gusts with resonant filters</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <input type="range" id="breezeVol" min="0" max="1" step="0.1" value="0.5" class="w-20 accent-gold-500 bg-white/10 rounded-lg cursor-pointer">
+                                <button id="playBreezeBtn" class="p-2.5 rounded-full bg-white/5 hover:bg-gold-500 hover:text-black text-gray-400 transition-all duration-300 w-10 h-10 flex items-center justify-center">
+                                    <i class="fa-solid fa-play text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-center pt-2">
+                            <button id="silenceAllBtn" class="text-xs text-red-400 hover:text-red-300 font-semibold uppercase tracking-widest flex items-center justify-center space-x-1 mx-auto transition-colors duration-300">
+                                <i class="fa-solid fa-volume-xmark"></i>
+                                <span>Mute All Audio Generators</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy / Why Choose Us Section -->
+    <section id="about" class="relative z-10 py-24 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div class="flex flex-col lg:flex-r
